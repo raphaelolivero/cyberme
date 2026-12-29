@@ -1,8 +1,9 @@
 import type { MatrixDefinition } from './types';
 import { rafaelMatrix } from './rafael';
 import { peterMatrix } from './peter';
+import { thijsMatrix } from './thijs';
 
-export const matrixList: MatrixDefinition[] = [rafaelMatrix, peterMatrix];
+export const matrixList: MatrixDefinition[] = [rafaelMatrix, peterMatrix, thijsMatrix];
 
 export const matrices: Record<string, MatrixDefinition> = Object.fromEntries(
   matrixList.map((matrix) => [matrix.slug, matrix]),

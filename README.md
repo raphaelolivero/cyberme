@@ -6,6 +6,7 @@ Currently included:
 
 - **Rafael Olivero** — alias `0x52`, direct link `?matrix=0x52`
 - **Peter Jouke Boersma** — alias `0x50`, direct link `?matrix=0x50`
+- **Thijs Hoffmann** — alias `0x54`, direct link `?matrix=0x54`
 
 Each matrix has seven sectors, seven memory fragments, and one way out. Every sector is a small puzzle — code, social engineering, and history — and clearing all seven opens the exit report and the full dossier. Dossiers contain only supplied facts plus explicitly marked **AWAITING UPLINK** placeholders; inferred or speculative details are labeled as such.
 
@@ -27,12 +28,13 @@ The production build is fully static (`dist/`) and uses relative asset paths and
 |--------|--------------|-------------|-------------|-------------|
 | Rafael Olivero | `0x52` | `?matrix=0x52` | `rafael-matrix-v1` | `rafael{...}` |
 | Peter Jouke Boersma | `0x50` | `?matrix=0x50` | `peter-matrix-v1` | `boersma{...}` |
+| Thijs Hoffmann | `0x54` | `?matrix=0x54` | `thijs-matrix-v1` | `thijs{...}` |
 
 The default page `/` is a login screen: pick an access alias and enter the pass phrase `1984` to enter that matrix. Passing a valid `matrix` alias in the query string goes directly to that matrix's gate. Real names are not accepted as aliases; unknown or missing values show the login screen. Progress is stored independently per matrix.
 
 ## The escape
 
-Both matrices use the same puzzle types with their own content and flags:
+All matrices use the same puzzle types with their own content and flags:
 
 | # | Sector | Vector | Challenge |
 |---|--------|--------|-----------|
@@ -44,7 +46,7 @@ Both matrices use the same puzzle types with their own content and flags:
 | 06 | THE ARCHIVE | History / power | Read the matrix's four questions with `questions`, answer with `answer <four letters>` |
 | 07 | THE EXIT | Command injection | Run `inspect ping`, break out of the root-owned ping tool, read `/etc/door.key` |
 
-Rafael's run uses `telemetryd`, XOR key `R` (`0x52`), archive answer `BACB`, and `rafael{...}` flags. Peter's run uses `auditd`, XOR key `P` (`0x50`), archive answer `CABC`, and `boersma{...}` flags.
+Rafael's run uses `telemetryd`, XOR key `R` (`0x52`), archive answer `BACB`, and `rafael{...}` flags. Peter's run uses `auditd`, XOR key `P` (`0x50`), archive answer `CABC`, and `boersma{...}` flags. Thijs's run uses `cloudsd`, XOR key `T` (`0x54`), archive answer `BACD`, and `thijs{...}` flags.
 
 Each sector has two in-terminal hints (`HINT` button or `hint` command), tab completion, command history, and a direct `submit <flag>` check. A two-step `RESET` wipes the current matrix's progress.
 
@@ -70,6 +72,16 @@ Each sector has two in-terminal hints (`HINT` button or `hint` command), tab com
 5. `boersma{human_firewall}`
 6. `boersma{question_assumptions}`
 7. `boersma{out_of_bounds}`
+
+**Thijs**
+
+1. `thijs{thijs}`
+2. `thijs{cloud_recon}`
+3. `thijs{no_code_needed}`
+4. `thijs{view_source_ghost}`
+5. `thijs{human_firewall}`
+6. `thijs{stay_curious}`
+7. `thijs{out_of_bounds}`
 
 </details>
 
@@ -98,6 +110,7 @@ src/game/engine.ts          data-driven simulated shell driven by each sector's 
 src/matrices/types.ts       matrix, subject, dossier, and gate types
 src/matrices/rafael.ts      Rafael's dossier, sectors, routes, vault, archive, and flags
 src/matrices/peter.ts       Peter's dossier, sectors, routes, vault, archive, and flags
+src/matrices/thijs.ts       Thijs's dossier, sectors, routes, vault, archive, and flags
 src/matrices/index.ts       matrix registry, aliases, and route resolution
 src/components/             LoginScreen, GateScreen, AvatarScene, MatrixBackground, Terminal,
                             TopBar, Dossier, ExitReport
