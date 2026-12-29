@@ -138,6 +138,7 @@ export function GateScreen({ matrix, phase, solvedIds, onEnter, onDossier, onBoo
               solved={false}
               freedom={solvedCount === total}
               subjectName={subject.shortName}
+              avatar={matrix.avatar}
             />
             <div className="scene-overlay scene-top-left">
               <span className="rec-dot" aria-hidden="true" />

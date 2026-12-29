@@ -34,6 +34,12 @@ export interface MatrixGateCopy {
   description: string;
 }
 
+export interface AvatarStyle {
+  sprite?: readonly string[];
+  palette?: Record<string, string>;
+  blink?: { x: number; y: number; w: number }[];
+}
+
 export interface MatrixDefinition {
   slug: string;
   alias: string;
@@ -51,4 +57,5 @@ export interface MatrixDefinition {
   knownFacts: DossierFact[];
   pendingMemories: PendingMemory[];
   sectors: Sector[];
+  avatar?: AvatarStyle;
 }

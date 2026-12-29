@@ -226,6 +226,7 @@ function MatrixApp({ matrix }: { matrix: MatrixDefinition }) {
                   solved={isCurrentSolved}
                   freedom={freedom}
                   subjectName={subject.shortName}
+                  avatar={matrix.avatar}
                 />
                 <div className="scene-overlay scene-top-left">
                   <span className="rec-dot" aria-hidden="true" />

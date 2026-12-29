@@ -2,6 +2,63 @@ import type { MatrixDefinition } from './types';
 
 const VAULT_HEX = '203c3d3e272f3a3b0b373b30310b3a313130313029';
 
+// Hand-pixelled from Thijs's headshot: tousled dirty-blonde hair, blue eyes, light-blue shirt.
+const THIJS_SPRITE = [
+  '.....hHHhHHH............',
+  '....HHhHHHHhHH..........',
+  '...HHhHHHHHHHhH.........',
+  '..HHHHHHhHHHHHHH........',
+  '..HHHkSSSSSSSSSH........',
+  '..HHkSSkkSSkkSSH........',
+  '..HHkSSEESSEESSH........',
+  '..HHkSSSSSSSSSSH........',
+  '..HHkSSSMMMMSSsH........',
+  '......SSSSs.............',
+  '....CCCCCCCC............',
+  '...CCCCCCCCCC...........',
+  '..CCCCCCCCCCCCC.........',
+  '..CCcCCCCCCCCCCCCC......',
+  '..CCcCCCCCCCCCCCCSS.....',
+  '..CCcCCCCCCCCc..........',
+  '..CCcCCCCCCCCc..........',
+  '..CCcCCCCCCCCc..........',
+  '..cCCCCCCCCCCc..........',
+  '...cCCCCCCCCCc..........',
+  '...PPPPPPPPPPP..........',
+  '...PPPPPPPPPPPPPPP......',
+  '...PPPPPPPPPPPPPPp......',
+  '...........PPPPPP.......',
+  '...........PPPPPp.......',
+  '...........PPPPPp.......',
+  '...........PPPPPp.......',
+  '...........PPPPPp.......',
+  '...........WWWWWWWWW....',
+  '...........wwwwwwwww....',
+];
+
+const THIJS_AVATAR = {
+  sprite: THIJS_SPRITE,
+  palette: {
+    H: '#c9984f',
+    h: '#ebcb7d',
+    k: '#8a6634',
+    S: '#efc3a3',
+    s: '#c58f6f',
+    E: '#3f6c96',
+    M: '#b06f5e',
+    C: '#b7d0eb',
+    c: '#7f9fc4',
+    P: '#22303f',
+    p: '#3c546d',
+    W: '#eee8d8',
+    w: '#8f8b7c',
+  },
+  blink: [
+    { x: 7, y: 6, w: 2 },
+    { x: 11, y: 6, w: 2 },
+  ],
+};
+
 export const thijsMatrix: MatrixDefinition = {
   slug: 'thijs',
   alias: '0x54',
@@ -13,6 +70,7 @@ export const thijsMatrix: MatrixDefinition = {
   metaDescription:
     'Thijs Hoffmann is trapped inside the 2D Matrix. Hack seven sectors across code, social engineering, and history, recover the memory fragments, and escape his cyber-reality portfolio.',
   flagPrefix: 'thijs',
+  avatar: THIJS_AVATAR,
   gate: {
     intro: 'I run campaigns, not code. Apparently I still have to hack my way out.',
     description:

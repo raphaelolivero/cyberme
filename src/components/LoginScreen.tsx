@@ -161,7 +161,13 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
 
           <div className="gate-visual">
             <div className="scene-frame gate-scene">
-              <AvatarScene levelId={1} solved={false} freedom={false} subjectName={alias} />
+              <AvatarScene
+                levelId={1}
+                solved={false}
+                freedom={false}
+                subjectName={alias}
+                avatar={findMatrixByAlias(alias)?.avatar}
+              />
               <div className="scene-overlay scene-top-left">
                 <span className="rec-dot" aria-hidden="true" />
                 LIVE · ACCESS GATE

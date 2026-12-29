@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
+import type { AvatarStyle } from '../matrices/types';
 
 const W = 200;
 const H = 160;
@@ -501,30 +502,50 @@ function drawDesk(ctx: CanvasRenderingContext2D): void {
   for (let x = 82; x < 102; x += 3) rect(ctx, x, 120, 2, 1, '#0c1c14');
 }
 
+interface ResolvedAvatar {
+  sprite: readonly string[];
+  palette: Record<string, string>;
+  blink: AvatarStyle['blink'] | null;
+}
+
+function resolveAvatar(style?: AvatarStyle): ResolvedAvatar {
+  return {
+    sprite: style?.sprite ?? SPRITE,
+    palette: { ...PALETTE, ...(style?.palette ?? {}) },
+    blink: style?.blink ?? null,
+  };
+}
+
 function drawCharacter(
   ctx: CanvasRenderingContext2D,
   t: number,
   reducedMotion: boolean,
   freedom: boolean,
+  avatar: ResolvedAvatar,
 ): void {
+  const { sprite, palette, blink } = avatar;
   const x0 = 62;
   const bob = reducedMotion ? 0 : Math.floor(t * 2.1) % 2;
   const y0 = 108 + bob;
 
-  for (let row = 0; row < SPRITE.length; row += 1) {
-    const rowData = SPRITE[row];
+  for (let row = 0; row < sprite.length; row += 1) {
+    const rowData = sprite[row];
     for (let col = 0; col < rowData.length; col += 1) {
       const key = rowData[col];
       if (key === '.') continue;
-      rect(ctx, x0 + col, y0 + row, 1, 1, PALETTE[key]);
+      rect(ctx, x0 + col, y0 + row, 1, 1, palette[key] ?? '#ff00ff');
     }
   }
 
-  // blink: lower the lens for a couple of frames
-  const blink = !reducedMotion && !freedom ? t % 4.6 > 4.48 && t % 4.6 < 4.62 : false;
-  if (blink) {
-    rect(ctx, x0 + 10, y0 + 5, 5, 1, PALETTE.S);
-    rect(ctx, x0 + 10, y0 + 6, 4, 1, PALETTE.s);
+  // blink for a couple of frames
+  const isBlinking = !reducedMotion && !freedom ? t % 4.6 > 4.48 && t % 4.6 < 4.62 : false;
+  if (isBlinking) {
+    if (blink) {
+      for (const lid of blink) rect(ctx, x0 + lid.x, y0 + lid.y, lid.w, 1, palette.S);
+    } else {
+      rect(ctx, x0 + 10, y0 + 5, 5, 1, palette.S);
+      rect(ctx, x0 + 10, y0 + 6, 4, 1, palette.s);
+    }
   }
 
   // tiny accent on the hoodie
@@ -550,10 +571,11 @@ interface SceneOptions {
   freedom: boolean;
   reducedMotion: boolean;
   subjectName: string;
+  avatar: ResolvedAvatar;
 }
 
 function drawScene(ctx: CanvasRenderingContext2D, t: number, options: SceneOptions): void {
-  const { levelId, solved, freedom, reducedMotion, subjectName } = options;
+  const { levelId, solved, freedom, reducedMotion, subjectName, avatar } = options;
 
   rect(ctx, 0, 0, W, H, COLORS.bg);
 
@@ -577,7 +599,7 @@ function drawScene(ctx: CanvasRenderingContext2D, t: number, options: SceneOptio
   drawChair(ctx);
   drawDesk(ctx);
   drawMonitor(ctx, reducedMotion ? 2.4 : t, levelId, solved, freedom, subjectName);
-  drawCharacter(ctx, t, reducedMotion, freedom);
+  drawCharacter(ctx, t, reducedMotion, freedom, avatar);
   drawDust(ctx, reducedMotion ? 2.4 : t);
 
   // room border
@@ -609,9 +631,10 @@ interface AvatarSceneProps {
   solved: boolean;
   freedom: boolean;
   subjectName: string;
+  avatar?: AvatarStyle;
 }
 
-export function AvatarScene({ levelId, solved, freedom, subjectName }: AvatarSceneProps) {
+export function AvatarScene({ levelId, solved, freedom, subjectName, avatar }: AvatarSceneProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const reducedMotion = usePrefersReducedMotion();
 
@@ -622,7 +645,14 @@ export function AvatarScene({ levelId, solved, freedom, subjectName }: AvatarSce
     if (!ctx) return;
 
     ctx.imageSmoothingEnabled = false;
-    const options: SceneOptions = { levelId, solved, freedom, reducedMotion, subjectName };
+    const options: SceneOptions = {
+      levelId,
+      solved,
+      freedom,
+      reducedMotion,
+      subjectName,
+      avatar: resolveAvatar(avatar),
+    };
 
     if (reducedMotion) {
       drawScene(ctx, 2.4, options);
@@ -644,7 +674,7 @@ export function AvatarScene({ levelId, solved, freedom, subjectName }: AvatarSce
 
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [levelId, solved, freedom, reducedMotion, subjectName]);
+  }, [levelId, solved, freedom, reducedMotion, subjectName, avatar]);
 
   return (
     <canvas
