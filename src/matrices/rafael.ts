@@ -2,6 +2,66 @@ import type { MatrixDefinition } from './types';
 
 const VAULT_HEX = '20333433373e293c3d260d2037333e0d31202b22263d2f';
 
+// Hand-pixelled from Rafael's portrait: short dark buzzcut, dark eyes, goatee, black tuxedo with white shirt and bow tie.
+const RAFAEL_SPRITE = [
+  '......HHHHHH............',
+  '....HHHHHHHHHH..........',
+  '...HHHHHHHHHHHH.........',
+  '..HHHHHHHHHHHHHH........',
+  '..HHkSSSSSSSSSSH........',
+  '..HHkSSkkSSkkSSH........',
+  '..HHkSSEESSEESSH........',
+  '..HHkBSSSSSSSSBH........',
+  '..HHkSBBMMMMBBSH........',
+  '......SBBs..............',
+  '....DLKKKKLD............',
+  '...DDLLKKLLDD...........',
+  '..DDDLLLLLLLDDD.........',
+  '..DDdDDLLLLDDDDDDD......',
+  '..DDdDDLLLLDDDDDDSS.....',
+  '..DDdDDLLLDDD...........',
+  '..DDdDDLLLDDD...........',
+  '..DDdDDLLLDDD...........',
+  '..dDDDDLLLDDD...........',
+  '...dDDDLLLDDd...........',
+  '...PPPPPPPPPPP..........',
+  '...PPPPPPPPPPPPPPP......',
+  '...PPPPPPPPPPPPPPp......',
+  '...........PPPPPP.......',
+  '...........PPPPPp.......',
+  '...........PPPPPp.......',
+  '...........PPPPPp.......',
+  '...........PPPPPp.......',
+  '...........WWWWWWWWW....',
+  '...........wwwwwwwww....',
+];
+
+const RAFAEL_AVATAR = {
+  sprite: RAFAEL_SPRITE,
+  palette: {
+    H: '#211916',
+    h: '#3a2e27',
+    k: '#110d0b',
+    B: '#1f1714',
+    S: '#b57c58',
+    s: '#8a5a3e',
+    E: '#241814',
+    M: '#8b5a57',
+    D: '#111418',
+    d: '#090b0e',
+    L: '#f1f0e8',
+    K: '#080a0c',
+    P: '#14171b',
+    p: '#2a2e35',
+    W: '#d9d5c8',
+    w: '#8c887b',
+  },
+  blink: [
+    { x: 7, y: 6, w: 2 },
+    { x: 11, y: 6, w: 2 },
+  ],
+};
+
 export const rafaelMatrix: MatrixDefinition = {
   slug: 'rafael',
   alias: '0x52',
@@ -13,6 +73,7 @@ export const rafaelMatrix: MatrixDefinition = {
   metaDescription:
     'Rafael Olivero is trapped inside the 2D Matrix. Hack seven sectors across code, social engineering, and history, recover the memory fragments, and escape his cyber-reality portfolio.',
   flagPrefix: 'rafael',
+  avatar: RAFAEL_AVATAR,
   gate: {
     intro: 'My portfolio got turned into a 2D prison. Rude.',
     description:

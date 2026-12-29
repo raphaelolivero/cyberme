@@ -2,6 +2,65 @@ import type { MatrixDefinition } from './types';
 
 const VAULT_HEX = '323f3522233d312b3f3e350f322924350f3c3f333b2d';
 
+// Hand-pixelled from Peter's portrait: short ash-brown hair, blue-gray eyes, stubble, dark green sweater over a light-blue collar.
+const PETER_SPRITE = [
+  '......hHHHhH............',
+  '....hHHHHHHHhH..........',
+  '...HHHHHHHHHHHH.........',
+  '..HHHHHHHHHHHHHH........',
+  '..HHkSSSSSSSSSSH........',
+  '..HHkSSkkSSkkSSH........',
+  '..HHkSSEESSEESSH........',
+  '..HHkBSSSSSSSSBH........',
+  '..HHkSBBMMMMBBSH........',
+  '......SBBs..............',
+  '....CCLLLLCC............',
+  '...CCCCLLCCCC...........',
+  '..CCCCCCCCCCCCC.........',
+  '..CCcCCCCCCCCCCCCC......',
+  '..CCcCCCCCCCCCCCCSS.....',
+  '..CCcCCCCCCCCc..........',
+  '..CCcCCCCCCCCc..........',
+  '..CCcCCCCCCCCc..........',
+  '..cCCCCCCCCCCc..........',
+  '...cCCCCCCCCCc..........',
+  '...PPPPPPPPPPP..........',
+  '...PPPPPPPPPPPPPPP......',
+  '...PPPPPPPPPPPPPPp......',
+  '...........PPPPPP.......',
+  '...........PPPPPp.......',
+  '...........PPPPPp.......',
+  '...........PPPPPp.......',
+  '...........PPPPPp.......',
+  '...........WWWWWWWWW....',
+  '...........wwwwwwwww....',
+];
+
+const PETER_AVATAR = {
+  sprite: PETER_SPRITE,
+  palette: {
+    H: '#9c876c',
+    h: '#c5ad8f',
+    k: '#655545',
+    B: '#7f6d5c',
+    S: '#f0c6a6',
+    s: '#c99675',
+    E: '#587a86',
+    M: '#b57666',
+    C: '#2e473a',
+    c: '#20342a',
+    L: '#b7d0eb',
+    P: '#1e2a32',
+    p: '#324552',
+    W: '#e6e0d0',
+    w: '#858074',
+  },
+  blink: [
+    { x: 7, y: 6, w: 2 },
+    { x: 11, y: 6, w: 2 },
+  ],
+};
+
 export const peterMatrix: MatrixDefinition = {
   slug: 'peter',
   alias: '0x50',
@@ -13,6 +72,7 @@ export const peterMatrix: MatrixDefinition = {
   metaDescription:
     'Peter Jouke Boersma is trapped inside the 2D Matrix. Hack seven sectors across code, social engineering, and history, recover the memory fragments, and escape his cyber-reality portfolio.',
   flagPrefix: 'boersma',
+  avatar: PETER_AVATAR,
   gate: {
     intro: 'My portfolio got compiled into a 2D prison. Should be straightforward.',
     description:
